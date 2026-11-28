@@ -1,11 +1,11 @@
-import { Body, Controller, Get, Injectable, Patch, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Inject, Injectable, Patch, Req, UseGuards } from '@nestjs/common';
 import { AuthGuard, AuthenticatedRequest } from './auth.js';
 import { Database } from './db.js';
 import { parse, profileInput } from './validation.js';
 
 @Injectable()
 export class ResearchersService {
-  constructor(private readonly db: Database) {}
+  constructor(@Inject(Database) private readonly db: Database) {}
 
   async ensure(id: string, email: string) {
     const result = await this.db.query(
@@ -31,7 +31,7 @@ export class ResearchersService {
 @Controller('researchers')
 @UseGuards(AuthGuard)
 export class ResearchersController {
-  constructor(private readonly researchers: ResearchersService) {}
+  constructor(@Inject(ResearchersService) private readonly researchers: ResearchersService) {}
 
   @Get('me')
   me(@Req() req: AuthenticatedRequest) { return this.researchers.ensure(req.researcherId, req.email); }

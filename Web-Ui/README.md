@@ -4,6 +4,40 @@ Next.js App Router frontend for the ResearchBag server. The interface supports t
 
 ## What was built
 
+### SMTP invitation status and retry (2026-11-28)
+
+- Project owners now see pending invitation emails with sent, failed, or not configured status. They can retry email delivery or copy the BagBox link.
+- Invitation creation reports the server's actual delivery result. If SMTP is not configured or the send fails, the invitation remains pending and the interface says so clearly.
+
+### Public discovery, Markdown review, and homepage update (2026-11-28)
+
+- Replaced browser filtering of the latest 50 records with server-side search, field and research-country filters, sort, cursor pagination, URL state, debounced input, skeleton loading, and TanStack Query caching.
+- Added private Markdown drafts, local recovery and server autosave, explicit submission for approval, an approval stepper, revision timestamps, and clear invitation feedback. The copy-link action shares the workspace URL; an invitee still must sign in with the exact invited email.
+- Added server-rendered publication pages with OpenGraph and citation metadata, a citation action, contributor details, and an explicit “Not peer reviewed” badge.
+- Added a Next.js Proxy for private routes, sign-in return URLs, a shared API timeout and refresh/retry behavior, and a clear unconfirmed-email sign-in message.
+- Rewrote the homepage with concrete capabilities and a labeled BagBox editor preview. Direct Explore, BagBox, and Sign in links are visible in the main navigation, including narrow views. The preview uses example text; the database currently has no published study to show as a live example.
+- Added a publication report form for signed-in readers. Project, invitation, and report forms use the same Zod schemas as the API from `../Shared`. Draft saves are serialized so older requests cannot overwrite newer ones.
+- The invitation form now asks whether a teammate should be listed as an author. Public author names and affiliations, copied citations, and `citation_author` metadata use that explicit setting.
+- Added `next-intl` request configuration and an English message file. Homepage and main navigation strings are extracted. The routes still use English only; locale switching and extraction of other screens are pending.
+
+### Sign-in redirect repair (2026-11-28)
+
+- On successful password sign-in, confirmed that Supabase returned a session before navigating. Replaced `router.replace()` followed immediately by `router.refresh()` with `window.location.replace()` to the validated `next` path or `/workspace`. This starts a fresh request after the browser client writes the session cookie and avoids an unauthenticated route cached by Next.js.
+- Sign-up follows the same full-navigation path when Supabase returns a session. A missing session produces a clear email-confirmation message.
+- Verified TypeScript, production build, and the signed-out route guard: `/workspace` redirects to `/signin?next=%2Fworkspace`. A signed-in browser check remains pending a test account.
+
+### Email confirmation recovery (2026-11-28)
+
+- The sign-in page recognizes Supabase's unconfirmed-email error and offers a button to resend the signup confirmation to the entered email address. It reports the resend result and reminds the user to check inbox and spam.
+- For the requested account, Supabase Auth showed an unconfirmed email. A fresh confirmation request succeeded and Supabase recorded it as queued. The account is not marked verified until the mailbox owner uses the confirmation link.
+- Frontend typecheck and production build passed after this change.
+
+### Server integration verification (2026-11-28)
+
+- Confirmed the frontend's API URL and Supabase URL match the running server, and the server CORS setting allows the web origin.
+- Verified `/explore` reads the repaired publications API and displays its empty state when there are no published projects.
+- Added a workspace-level guide at `../README.md` covering the whole frontend, server, database, and local startup flow.
+
 ### Environment template ignore rule (2026-11-28)
 
 - Updated `.gitignore` to ignore `.env.example` as requested. The local template file remains available in this workspace.
@@ -17,7 +51,7 @@ Next.js App Router frontend for the ResearchBag server. The interface supports t
 ### Stage 2 — Public experience (2026-11-28)
 
 - Added a landing page explaining private collaboration and public sharing.
-- Added `/explore` with a client-side filter over the server's 50 most recent publications.
+- Added `/explore`; the later discovery stage moved filtering and pagination to the API.
 - Added `/publications/:id` with contributor attribution and a readable Markdown body. Raw HTML and images in research Markdown are not rendered.
 
 ### Stage 3 — Research workspace (2026-11-28)
@@ -54,7 +88,7 @@ Next.js App Router frontend for the ResearchBag server. The interface supports t
 
 Requirements: Node.js 24.11+ and pnpm 11.25.0. Start the API from `../Server` with its PostgreSQL database and Supabase configuration.
 
-1. Add the values from `.env.example` to an ignored `.env` or `.env.local` file.
+1. Run `pnpm install` and `pnpm build` in `../Shared` after a clean checkout. Add the values from `.env.example` to an ignored `.env` or `.env.local` file.
 2. Set `NEXT_PUBLIC_API_URL` to the server's `/api/v1` base URL.
 3. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from the same Supabase project used by the server. Use a public publishable key, never a service role key.
 4. Run `pnpm install` and `pnpm dev` from this directory.
@@ -85,12 +119,14 @@ Authenticated API calls send the Supabase access token as a bearer token. Public
 - `pnpm build`: passed; all routes compiled.
 - Dedicated sign-in and sign-up routes: passed the production build and a browser layout check at desktop and mobile widths. The mobile page had no horizontal overflow.
 - Local browser preview: `/`, `/explore`, and `/auth` returned HTTP 200. The mobile navigation opened correctly. Without a running API, `/explore` showed its intended connection error state.
-- Full browser and authenticated end-to-end checks require a configured Supabase project, PostgreSQL database, and running API. These services are not configured in this workspace.
+- The Supabase project, PostgreSQL connection, and API are configured in local ignored environment files. Authenticated browser flows still need a signed-in Supabase test account for end-to-end verification.
+- After the API repair, `pnpm typecheck` and `pnpm build` passed, and `/explore` showed the live API's empty publication state.
 
 ## Current limits
 
-- Search filters only the latest 50 publications returned by the current API; server-side search is a later step.
+- A complete signed-in browser test of create, invite, approve, and publish is pending a Supabase test account.
 - The working body uses Markdown in a text area; collaborative simultaneous editing and document uploads are not available yet.
-- Invitations are created in the API but are not emailed automatically. Teammates see them when they sign in with the invited email.
+- Invitations are emailed when the server's SMTP settings are configured. Teammates still need to sign in with the invited email and accept in BagBox. Owners can retry a failed email or copy the BagBox link.
 - Publication is a public sharing action, not peer review or institutional verification.
-- The frontend uses browser-held Supabase sessions. Server-side rendering of private data and cookie-based session handling can be added when the authenticated product grows.
+- The frontend uses Supabase cookies for route guarding and refresh; private project data is still fetched from the API in client components.
+- Remaining-screen string extraction, locale switching, and dark mode are not yet implemented. Reports can be submitted, but moderators do not yet have a review interface.

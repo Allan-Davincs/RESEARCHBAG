@@ -3,6 +3,7 @@ import { Controller, Get, Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AuthGuard } from './auth.js';
 import { Database } from './db.js';
+import { MailService } from './mail.js';
 import { ProjectsController, ProjectsService, PublicationsController } from './projects.js';
 import { ResearchersController, ResearchersService } from './researchers.js';
 
@@ -13,7 +14,7 @@ class HealthController {
 
 @Module({
   controllers: [HealthController, ResearchersController, ProjectsController, PublicationsController],
-  providers: [Database, AuthGuard, ResearchersService, ProjectsService],
+  providers: [Database, AuthGuard, MailService, ResearchersService, ProjectsService],
 })
 class AppModule {}
 

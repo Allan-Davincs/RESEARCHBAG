@@ -1,15 +1,36 @@
 import Link from 'next/link';
-import { ArrowUpRight, BookOpenText, Compass, FileCheck2, Layers3, LockKeyhole, UsersRound } from 'lucide-react';
+import { ArrowUpRight, Check, FileText, Globe2, LockKeyhole, UsersRound } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import './home.css';
 
 export default function Home() {
+  const t = useTranslations('Home');
   return <>
-    <section className="hero"><div className="container hero-grid">
-      <div className="hero-copy"><div className="eyebrow"><span className="eyebrow-line" /> THE RESEARCH SPACE FOR WHAT&apos;S NEXT</div><h1>Big questions<br />deserve a <em>place to grow.</em></h1><p>Build your ideas with a team, shape the work in private, and share what you discover when it&apos;s ready for the world.</p><div className="hero-actions"><Link href="/signup" className="button button-primary">Start a project <ArrowUpRight size={18} /></Link><Link href="/explore" className="text-link">Explore research <ArrowUpRight size={18} /></Link></div><div className="hero-footnote"><span className="avatar-stack"><i>R</i><i>B</i><i>+</i></span><span>For researchers, students &amp; curious minds<br />across Africa and beyond.</span></div></div>
-      <div className="hero-art" aria-label="Illustration of a collaborative research project"><div className="art-orbit art-orbit-one" /><div className="art-orbit art-orbit-two" /><div className="art-tag art-tag-top"><span className="pulse-dot" /> IDEAS IN PROGRESS</div><div className="art-card"><div className="art-card-top"><span className="art-card-icon"><Layers3 size={23} /></span><span className="art-card-kicker">PRIVATE WORKSPACE</span><span className="art-card-menu">•••</span></div><div className="art-card-title">Where questions<br />become discoveries.</div><div className="art-card-rule" /><div className="art-line wide" /><div className="art-line" /><div className="art-line short" /><div className="art-card-bottom"><div className="art-people"><span>A</span><span>M</span><span>K</span></div><span>Team of 3 collaborators</span></div></div><div className="art-float art-float-one"><span><FileCheck2 size={18} /></span><div><strong>Ready to share</strong><small>Everyone approved</small></div></div><div className="art-float art-float-two"><span><LockKeyhole size={17} /></span> Your work stays yours</div></div>
+    <section className="home-hero"><div className="container home-hero-grid">
+      <div className="home-hero-copy">
+        <span className="home-kicker">{t('kicker')}</span>
+        <h1>{t('title')}</h1>
+        <p>{t('intro')}</p>
+        <div className="home-actions"><Link href="/explore" className="button button-dark">{t('explore')} <ArrowUpRight size={18} /></Link><Link href="/signup" className="button button-outline">{t('create')}</Link></div>
+        <p className="home-small-note">{t('audience')}</p>
+      </div>
+      <div className="home-product" aria-label="Preview of the BagBox Markdown editor">
+        <div className="home-product-top"><span className="home-product-logo"><FileText size={18} /> BagBox</span><span>{t('preview')}</span></div>
+        <div className="home-product-body"><div className="home-product-label">{t('privateDraft')}</div><h2>{t('editor')}</h2><p>{t('editorIntro')}</p>
+          <div className="home-product-editor"><div className="home-product-editor-top"><span>{t('content')}</span><span>{t('markdown')}</span></div><pre>{t('example')}</pre></div>
+          <div className="home-product-footer"><span><Check size={15} /> {t('saved')}</span><span className="home-product-submit">{t('submit')}</span></div>
+        </div>
+        <div className="home-product-caption">{t('previewNote')}</div>
+      </div>
     </div></section>
-    <section className="statement"><div className="container statement-grid"><span className="section-index">01 / THE IDEA</span><h2>Research doesn&apos;t begin at publication. <span>Neither do we.</span></h2><p>ResearchBag gives your team a focused space for the work before the world sees it — and a clear way to present the result when you&apos;re ready.</p></div></section>
-    <section className="features"><div className="container"><div className="section-heading"><div><span className="section-index">02 / HOW IT WORKS</span><h2>From first thought<br />to shared knowledge.</h2></div><p>One connected path for the whole research journey.</p></div><div className="feature-grid"><article className="feature-card"><span className="feature-icon coral"><UsersRound size={26} /></span><span className="feature-step">01</span><h3>Bring your team together</h3><p>Create a private project, invite contributors, and make everyone&apos;s role visible from the start.</p></article><article className="feature-card"><span className="feature-icon lavender"><Layers3 size={26} /></span><span className="feature-step">02</span><h3>Build the work</h3><p>Develop your research in one workspace. Keep track of revisions as your thinking changes.</p></article><article className="feature-card"><span className="feature-icon mint"><BookOpenText size={26} /></span><span className="feature-step">03</span><h3>Share with confidence</h3><p>Once your team approves the current version, publish a readable page people can discover.</p></article></div></div></section>
-    <section className="discover-band"><div className="container discover-grid"><div><span className="section-index light">03 / DISCOVER</span><h2>Good ideas travel<br />further together.</h2><p>Explore work across fields, institutions, and borders. Find the people and questions that move your own thinking forward.</p><Link href="/explore" className="button button-light">Explore publications <ArrowUpRight size={18} /></Link></div><div className="discover-graphic" aria-hidden="true"><div className="discover-ring ring-one" /><div className="discover-ring ring-two" /><div className="discover-ring ring-three" /><div className="discover-center"><Compass size={54} strokeWidth={1.2} /></div><span className="discover-node node-one" /><span className="discover-node node-two" /><span className="discover-node node-three" /></div></div></section>
-    <section className="final-cta"><div className="container final-cta-inner"><span className="section-index">YOUR NEXT QUESTION STARTS HERE</span><h2>What will you<br /><em>work on next?</em></h2><p>ResearchBag is open to researchers from any institution and independent thinkers too.</p><Link href="/signup" className="button button-primary">Create your workspace <ArrowUpRight size={18} /></Link></div></section>
+    <section className="home-capabilities"><div className="container">
+      <div className="home-section-head"><span className="section-index">{t('featuresKicker')}</span><h2>{t('featuresTitle')}</h2><p>{t('featuresIntro')}</p></div>
+      <div className="home-capability-grid">
+        <article><span className="home-feature-icon"><FileText size={23} /></span><h3>{t('featureWrite')}</h3><p>{t('featureWriteBody')}</p></article>
+        <article><span className="home-feature-icon"><UsersRound size={23} /></span><h3>{t('featureReview')}</h3><p>{t('featureReviewBody')}</p></article>
+        <article><span className="home-feature-icon"><Globe2 size={23} /></span><h3>{t('featureShare')}</h3><p>{t('featureShareBody')}</p></article>
+      </div>
+    </div></section>
+    <section className="home-rules"><div className="container home-rules-grid"><span className="home-rules-icon"><LockKeyhole size={28} /></span><div><span className="section-index">{t('approvalKicker')}</span><h2>{t('approvalTitle')}</h2><p>{t('approvalBody')}</p></div></div></section>
   </>;
 }

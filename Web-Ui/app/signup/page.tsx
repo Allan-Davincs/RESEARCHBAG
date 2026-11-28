@@ -1,14 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { ArrowUpRight, Check, Eye, EyeOff, KeyRound, Mail } from 'lucide-react';
 import { AuthShell } from '@/components/AuthShell';
 import { supabase } from '@/lib/supabase';
 
 export default function SignUpPage() {
-  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -27,7 +25,7 @@ export default function SignUpPage() {
     try {
       const result = await client.auth.signUp({ email: email.trim(), password });
       if (result.error) { setError(result.error.message); return; }
-      if (result.data.session) { router.replace('/workspace'); router.refresh(); }
+      if (result.data.session) { window.location.replace('/workspace'); }
       else setSent(true);
     } catch { setError('We could not reach the authentication service. Please try again.'); }
     finally { setBusy(false); }

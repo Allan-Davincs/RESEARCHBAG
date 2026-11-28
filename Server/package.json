@@ -4,28 +4,34 @@
   "private": true,
   "packageManager": "pnpm@11.25.0",
   "scripts": {
-    "dev": "node --env-file=.env --import tsx --watch src/main.ts",
+    "dev": "node --use-system-ca --env-file=.env --import tsx --watch src/main.ts",
     "build": "tsc -p tsconfig.json",
-    "start": "node --env-file=.env dist/main.js",
+    "start": "node --use-system-ca --env-file=.env dist/main.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "db:migrate": "node --env-file=.env --import tsx src/migrate.ts"
+    "db:migrate": "node --env-file=.env --import tsx src/migrate.ts",
+    "email:verify": "node --use-system-ca --env-file=.env --import tsx src/verify-smtp.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.0",
     "@nestjs/core": "^11.1.0",
     "@nestjs/platform-express": "^11.1.0",
+    "@researchbag/shared": "file:../Shared",
     "jose": "^6.0.0",
+    "nodemailer": "^10.6.1",
     "pg": "^8.16.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
     "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.15.0",
     "tsx": "^4.20.0",
     "typescript": "^5.9.0"
   },
-  "engines": { "node": ">=24.11.0" }
+  "engines": {
+    "node": ">=24.11.0"
+  }
 }

@@ -1,0 +1,6 @@
+.publication-authors{display:flex;flex-direction:column;gap:5px;color:#526b57;margin:10px 0 20px;font-size:14px}
+.publication-authors strong{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.publication-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0}
+.publication-approval-badge{background:#e5f3e5;color:#2f6940;padding:10px 14px;border-radius:99px;font-size:12px;font-weight:700}
+.publication-actions .button{min-height:42px;padding:10px 16px}
+.publication-report{margin-top:20px}.publication-report-toggle{border:0;background:transparent;color:#365b44;display:inline-flex;align-items:center;gap:8px;padding:10px 0;font:inherit;font-weight:700;cursor:pointer}.publication-report-form{display:flex;flex-direction:column;gap:9px;margin-top:10px}.publication-report-form label{font-size:13px;font-weight:700}.publication-report-form select,.publication-report-form textarea{width:100%;border:1px solid #cfded1;border-radius:8px;padding:10px;font:inherit;background:#fff;color:#20362b}.publication-report-form p{font-size:12px;line-height:1.5;color:#647b6b}.publication-report-form button{border:0;border-radius:8px;padding:11px;background:#214936;color:#fff;font-weight:700;cursor:pointer}.publication-report-form button:disabled{opacity:.6}.publication-report>p{font-size:13px;color:#365b44}

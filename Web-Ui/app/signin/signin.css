@@ -1,0 +1,2 @@
+.identity-resend{align-self:flex-start;border:0;background:transparent;color:#286448;text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:700;padding:0 0 14px;cursor:pointer}
+.identity-resend:disabled{opacity:.6;cursor:wait}

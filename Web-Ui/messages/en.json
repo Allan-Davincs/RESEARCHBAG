@@ -1,0 +1,37 @@
+{
+  "Navigation": {
+    "explore": "Explore research",
+    "workspace": "BagBox",
+    "signin": "Sign in"
+  },
+  "Home": {
+    "kicker": "RESEARCHBAG · RESEARCH WORKSPACE",
+    "title": "Write research with your team. Publish when everyone agrees.",
+    "intro": "Keep a Markdown draft private, submit a revision for approval, and share a readable page once every current team member approves that version.",
+    "explore": "Explore public research",
+    "create": "Create a private project",
+    "audience": "For university teams and independent researchers. No institution is required.",
+    "preview": "INTERFACE PREVIEW",
+    "privateDraft": "PRIVATE DRAFT",
+    "editor": "Markdown editor",
+    "editorIntro": "Write first. Submit a version when your team is ready to review.",
+    "content": "Content",
+    "markdown": "Markdown",
+    "example": "## Research question\n\nDescribe what you are studying.\n\n## Method\n\nExplain how you will investigate it.",
+    "saved": "Draft saved",
+    "submit": "Submit for approval",
+    "previewNote": "Example text shown in the current editor layout. This is a product preview, not a published study.",
+    "featuresKicker": "WHAT YOU CAN DO NOW",
+    "featuresTitle": "Tools for work before publication.",
+    "featuresIntro": "These are features in the current ResearchBag workspace.",
+    "featureWrite": "Write in Markdown",
+    "featureWriteBody": "Keep a private working draft, preview the rendered text, and recover changes if the connection drops.",
+    "featureReview": "Review one revision",
+    "featureReviewBody": "Invite people as editors or viewers. Each member approves the same submitted revision before the owner can publish it.",
+    "featureShare": "Share a readable page",
+    "featureShareBody": "Published projects get a public page with contributor names and a citation you can copy.",
+    "approvalKicker": "HOW APPROVAL WORKS",
+    "approvalTitle": "Everyone approves the submitted version.",
+    "approvalBody": "Saving a draft does not ask for approval. Submitting a new revision means the team approves that new version. Only the project owner can publish after all current members approve. ResearchBag approval is not peer review."
+  }
+}

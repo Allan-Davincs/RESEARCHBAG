@@ -1,0 +1,24 @@
+.home-hero{background:#f4f8f0}
+.home-hero-grid{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:clamp(30px,5vw,80px);min-height:640px;padding-top:70px;padding-bottom:70px}
+.home-kicker{font-size:11px;letter-spacing:.16em;font-weight:800;color:#547b61}
+.home-hero-copy h1{font-size:clamp(43px,4.6vw,68px);line-height:1.06;letter-spacing:-.055em;margin:22px 0 22px;max-width:700px}
+.home-hero-copy>p{color:#506b58;font-size:17px;line-height:1.7;max-width:590px;margin:0}
+.home-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:31px 0 22px}
+.home-hero-copy .home-small-note{font-size:13px;color:#6f8674}
+.home-product{background:#fff;border:1px solid #dbe7d9;border-radius:16px;box-shadow:0 22px 60px #14352512;overflow:hidden}
+.home-product-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #e5eee3;color:#859889;font-size:9px;font-weight:800;letter-spacing:.14em}
+.home-product-logo{display:inline-flex;align-items:center;gap:8px;color:#28583e;font-size:14px;letter-spacing:0}.home-product-body{padding:26px}
+.home-product-label{font-size:10px;color:#4c8762;font-weight:800;letter-spacing:.15em}.home-product h2{font-size:26px;letter-spacing:-.04em;margin:8px 0}
+.home-product-body>p{font-size:12px;line-height:1.5;color:#738477;margin:0 0 22px}
+.home-product-editor{border:1px solid #dce8da;border-radius:10px;overflow:hidden}.home-product-editor-top{display:flex;justify-content:space-between;border-bottom:1px solid #e7eee5;padding:10px 13px;font-size:11px;color:#718575;font-weight:700}
+.home-product-editor pre{white-space:pre-wrap;font:13px/1.65 Consolas,monospace;color:#2b4d36;margin:0;padding:14px;min-height:180px}
+.home-product-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;font-size:11px;color:#628068}
+.home-product-footer>span:first-child{display:inline-flex;align-items:center;gap:5px}.home-product-submit{background:#a9df8b;color:#21432e;border-radius:999px;padding:10px 12px;font-weight:800}
+.home-product-caption{background:#f9fbf7;border-top:1px solid #e5eee3;padding:12px 20px;font-size:10px;color:#839488;line-height:1.5}
+.home-capabilities{padding:95px 0;background:#fff}.home-section-head{max-width:690px;margin-bottom:30px}.home-section-head h2{font-size:clamp(33px,3.8vw,51px);line-height:1.12;letter-spacing:-.045em;margin:14px 0 10px}.home-section-head p{color:#728374;margin:0}
+.home-capability-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.home-capability-grid article{border:1px solid #e0e9df;border-radius:13px;padding:25px;min-height:225px}
+.home-feature-icon{height:42px;width:42px;display:grid;place-items:center;border-radius:10px;background:#e5f2df;color:#498057}.home-capability-grid h3{font-size:18px;margin:24px 0 9px}.home-capability-grid p{font-size:14px;line-height:1.65;color:#6b7f70;margin:0}
+.home-rules{padding:70px 0;background:#edf4e9}.home-rules-grid{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:24px}
+.home-rules-icon{height:54px;width:54px;border-radius:14px;background:#d8e9d2;color:#3b7652;display:grid;place-items:center}.home-rules h2{font-size:clamp(28px,3vw,39px);letter-spacing:-.045em;margin:9px 0}.home-rules p{color:#5f7866;line-height:1.65;max-width:750px;margin:0}
+@media(max-width:850px){.home-hero-grid{grid-template-columns:1fr;gap:45px}.home-product{max-width:650px}.home-capability-grid{grid-template-columns:1fr}.home-capability-grid article{min-height:0}.home-rules-grid{grid-template-columns:48px 1fr}.home-rules .button{grid-column:2;justify-self:start}}
+@media(max-width:600px){.home-hero-grid{padding-top:55px;padding-bottom:60px}.home-hero-copy h1{font-size:clamp(41px,10vw,56px)}.home-hero-copy>p{font-size:15px}.home-actions{align-items:stretch;flex-direction:column}.home-actions .button{width:100%}.home-product-body{padding:20px}.home-product-top{padding:14px}.home-capabilities{padding:65px 0}.home-rules{padding:60px 0}.home-rules-grid{display:block}.home-rules-icon{margin-bottom:20px}.home-rules .button{margin-top:22px}}

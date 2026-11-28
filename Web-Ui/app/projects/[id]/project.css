@@ -1,0 +1,12 @@
+.review-progress{border:1px solid #dce9da;background:#f8fbf5;border-radius:14px;padding:24px;margin:0 0 28px}
+.review-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.review-step{display:flex;align-items:center;gap:9px;color:#98a69a;font-size:12px}
+.review-step span{width:29px;height:29px;border-radius:50%;border:1px solid #cbd9cc;display:grid;place-items:center;font-weight:800;flex:none}
+.review-step.complete{color:#276343}.review-step.complete span{background:#d9eed0;border-color:#aad29b}
+.review-progress p{color:#647c68;font-size:13px;margin:18px 0 0}
+.draft-status{font-size:12px;color:#6b806d;margin:13px 0}.approval-warning{background:#fff2df;color:#775522;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.5}
+.approval-history{display:flex;align-items:center;gap:7px;font-size:12px;color:#567760;margin:10px 0}
+.invite-copy{margin-top:12px!important}
+.form-stack .invite-author{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.4}.form-stack .invite-author input{width:18px;height:18px;flex:none;margin:0}
+.pending-invitations{border-top:1px solid #e2ebe1;margin-top:22px;padding-top:18px}.pending-invitations h3{font-size:15px;margin:0 0 10px}.pending-invitation{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #edf2ea}.pending-invitation>div{flex:1;min-width:160px;overflow-wrap:anywhere}.pending-invitation strong,.pending-invitation small{display:block;font-size:12px}.pending-invitation small{color:#6b806d;margin-top:3px}.pending-invitation button{display:inline-flex;align-items:center;gap:5px;border:1px solid #d2dfd0;border-radius:7px;background:#fff;padding:8px;color:#26543a;font-size:12px;font-weight:700}.pending-invitation button:disabled{opacity:.55}
+@media(max-width:700px){.review-steps{grid-template-columns:repeat(2,1fr);row-gap:16px}.review-progress{padding:18px}}
