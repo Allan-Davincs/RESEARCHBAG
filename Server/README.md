@@ -10,6 +10,11 @@ ResearchBag is a research collaboration platform open to researchers across inst
 - Preserved the pre-existing image at `Server/assets/1001070856.jpg` so the workspace root contains only `Postman/` and `Server/`.
 - Run all commands below from the `Server/` directory.
 
+### Package manager update (2026-11-28)
+
+- Switched the server to pnpm 11.25.0, generated `pnpm-lock.yaml`, and removed `package-lock.json`.
+- Approved the `esbuild` install script required by the existing TypeScript development tooling in `pnpm-workspace.yaml`.
+
 ### Stage 1 — Server foundation (2026-11-28)
 
 - Created a TypeScript/NestJS HTTP server with a versioned `/api/v1` route prefix and a health endpoint.
@@ -43,10 +48,10 @@ The API uses Supabase only to verify identity. It connects directly to PostgreSQ
 ## Run locally
 
 1. Copy `.env.example` to `.env` and set `DATABASE_URL` and `SUPABASE_URL`.
-2. Run `npm install`.
+2. Run `pnpm install`.
 3. Create the PostgreSQL database named in `DATABASE_URL`.
-4. Run `npm run db:migrate`.
-5. Run `npm run dev`.
+4. Run `pnpm db:migrate`.
+5. Run `pnpm dev`.
 6. Open `http://localhost:3001/api/v1/health`.
 
 Send authenticated requests with `Authorization: Bearer <Supabase access token>`. The API does not provide a sign-up route; a web client can use Supabase Auth to register and sign in, then call this server.
@@ -94,7 +99,7 @@ Invitation body: `{ "email": "teammate@example.com", "role": "EDITOR" }`. A `VIE
 | `src/researchers.ts` | Local researcher identity and profile endpoints |
 | `src/projects.ts` | Private projects, team invitations, revision history, approvals, and public publications |
 | `src/validation.ts` | Input validation and partial-update rules |
-| `package.json`, `package-lock.json`, `tsconfig.json` | Dependencies, scripts, and TypeScript settings |
+| `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig.json` | Dependencies, pnpm lock and build approval, scripts, and TypeScript settings |
 | `.env.example`, `.gitignore` | Local configuration template and ignored outputs/secrets |
 
 ## Current limits and next stage
@@ -108,9 +113,9 @@ Invitation body: `{ "email": "teammate@example.com", "role": "EDITOR" }`. A `VIE
 
 ## Verification record
 
-- `npm install --ignore-scripts --no-audit --no-fund`: completed; generated `package-lock.json`.
-- `npm run typecheck`: passed.
-- `npm run build`: passed.
+- Initial npm installation and build passed before the package manager switch.
+- `pnpm install --frozen-lockfile`: passed after the pnpm migration.
+- `pnpm typecheck`: passed.
 - Server startup: passed with placeholder configuration; Nest registered all routes.
 - Focused partial-update check: caught and fixed a bug that would have cleared a project's body when only its title changed. Rechecked that omitted project and profile fields remain absent from parsed updates.
 - HTTP and database integration checks are pending. The workspace has no configured PostgreSQL database or Supabase project, and its network sandbox prevented a localhost HTTP request.
