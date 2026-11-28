@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronRight, Compass, FileText, FolderOpen, Menu, Plus, Search, UsersRound, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ApiError, api } from '@/lib/api';
+import { supabase } from '@/lib/supabase';
 import type { Invitation, Project } from '@/lib/types';
 import './workspace.css';
 
@@ -18,6 +19,16 @@ export default function WorkspacePage() {
 
   async function load() {
     try {
+      const auth = supabase();
+      if (!auth) {
+        setStatus('signedout');
+        return;
+      }
+      const { data } = await auth.auth.getSession();
+      if (!data.session) {
+        setStatus('signedout');
+        return;
+      }
       const [own, pending] = await Promise.all([
         api<Project[]>('/projects/mine', {}, true),
         api<Invitation[]>('/projects/invitations/me', {}, true),
@@ -52,6 +63,7 @@ export default function WorkspacePage() {
   const visibleProjects = projects.filter(project =>
     `${project.title} ${project.field}`.toLowerCase().includes(search.trim().toLowerCase()),
   );
+  const isGuest = status === 'signedout';
 
   return (
     <div className="bag-workspace">
@@ -62,15 +74,15 @@ export default function WorkspacePage() {
           <Link href="/workspace" className="bag-logo" onClick={() => setMobileMenu(false)}><span className="bag-logo-mark"><FolderOpen size={21} /></span><span><strong>BagBox</strong><small>RESEARCHBAG WORKSPACE</small></span></Link>
           <button className="bag-close" type="button" onClick={() => setMobileMenu(false)} aria-label="Close workspace menu"><X size={20} /></button>
         </div>
-        <Link className="bag-new-button" href="/projects/new" onClick={() => setMobileMenu(false)}><Plus size={19} /> New research <ArrowUpRight size={17} /></Link>
+        <Link className="bag-new-button" href={isGuest ? '/signup' : '/projects/new'} onClick={() => setMobileMenu(false)}><Plus size={19} /> {isGuest ? 'Create an account' : 'New research'} <ArrowUpRight size={17} /></Link>
         <nav className="bag-nav" aria-label="Workspace links">
           <Link href="/workspace" className="is-active" onClick={() => setMobileMenu(false)}><FolderOpen size={18} /> BagBox home</Link>
           <Link href="/explore" onClick={() => setMobileMenu(false)}><Compass size={18} /> Explore research</Link>
-          <Link href="/profile" onClick={() => setMobileMenu(false)}><UsersRound size={18} /> Researcher profile</Link>
+          <Link href={isGuest ? '/signin?next=%2Fprofile' : '/profile'} onClick={() => setMobileMenu(false)}><UsersRound size={18} /> Researcher profile</Link>
         </nav>
         <div className="bag-sidebar-section">
           <div className="bag-sidebar-heading"><span>YOUR PROJECTS</span><span>{status === 'ready' ? projects.length : '—'}</span></div>
-          <label className="bag-search"><Search size={16} /><span className="sr-only">Search your projects</span><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search your projects" /></label>
+          {status === 'ready' && <label className="bag-search"><Search size={16} /><span className="sr-only">Search your projects</span><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search your projects" /></label>}
           <div className="bag-sidebar-projects">
             {status === 'ready' && visibleProjects.length > 0 ? visibleProjects.slice(0, 12).map(project => (
               <Link key={project.id} href={`/projects/${project.id}`} onClick={() => setMobileMenu(false)} title={project.title}><span className={`bag-project-dot ${project.status === 'PUBLISHED' ? 'published' : ''}`} /><span>{project.title}</span></Link>
@@ -81,18 +93,26 @@ export default function WorkspacePage() {
       </aside>
 
       <div className="bag-main">
-        <div className="bag-topbar"><span><span className="bag-online-dot" /> YOUR RESEARCH SPACE</span><Link href="/explore">Explore public work <ArrowUpRight size={16} /></Link></div>
+        <div className="bag-topbar"><span><span className="bag-online-dot" /> {isGuest ? 'BAGBOX PREVIEW' : 'YOUR RESEARCH SPACE'}</span><Link href="/explore">Explore public work <ArrowUpRight size={16} /></Link></div>
         <div className="bag-content">
           <div className="bag-hero">
             <div className="bag-hero-emblem"><FolderOpen size={23} /></div>
-            <div className="bag-eyebrow">YOUR RESEARCH WORKSPACE</div>
+            <div className="bag-eyebrow">{isGuest ? 'EXPLORE THE WORKSPACE' : 'YOUR RESEARCH WORKSPACE'}</div>
             <h1>BagBox<span>.</span></h1>
-            <p>Keep your projects, collaborators, and invitations together. Pick up where your research left off.</p>
-            <div className="bag-hero-actions"><Link href="/projects/new" className="bag-hero-primary"><Plus size={18} /> New project</Link><Link href="/explore" className="bag-hero-secondary">Explore published work <ArrowUpRight size={17} /></Link></div>
+            <p>{isGuest ? 'See how your projects, collaborators, and invitations fit together. Sign in when you are ready to start working.' : 'Keep your projects, collaborators, and invitations together. Pick up where your research left off.'}</p>
+            <div className="bag-hero-actions"><Link href={isGuest ? '/signup' : '/projects/new'} className="bag-hero-primary"><Plus size={18} /> {isGuest ? 'Create an account' : 'New project'}</Link><Link href="/explore" className="bag-hero-secondary">Explore published work <ArrowUpRight size={17} /></Link></div>
           </div>
 
           {status === 'loading' && <div className="bag-state" role="status">Opening BagBox…</div>}
-          {status === 'signedout' && <div className="bag-state bag-signin-state"><div className="bag-state-icon"><BookOpen size={21} /></div><div><h2>Your workspace is ready.</h2><p>Sign in to view your projects, join teams, and keep your research moving.</p></div><Link href="/signin" className="bag-state-link">Sign in <ArrowRight size={17} /></Link></div>}
+          {isGuest && <>
+            <div className="bag-state bag-signin-state"><div className="bag-state-icon"><BookOpen size={21} /></div><div><h2>You are viewing BagBox as a guest.</h2><p>You can explore the workspace now. Sign in to see your private projects and invitations.</p></div><Link href="/signin?next=%2Fworkspace" className="bag-state-link">Sign in <ArrowRight size={17} /></Link></div>
+            <div className="bag-section-title bag-preview-title"><div><span>WHAT YOU CAN DO</span><h2>Research in one place</h2></div></div>
+            <div className="bag-action-grid">
+              <Link href="/signup" className="bag-action-card"><span className="bag-action-icon green"><Plus size={21} /></span><strong>Write a private draft</strong><p>Start a project in Markdown and save your work.</p><ArrowUpRight className="bag-action-arrow" size={18} /></Link>
+              <Link href="/signup" className="bag-action-card"><span className="bag-action-icon lavender"><UsersRound size={21} /></span><strong>Work with a team</strong><p>Invite collaborators and collect approval for a submitted revision.</p><ArrowUpRight className="bag-action-arrow" size={18} /></Link>
+              <Link href="/explore" className="bag-action-card"><span className="bag-action-icon peach"><Compass size={21} /></span><strong>Explore public research</strong><p>Read work that researchers have published.</p><ArrowUpRight className="bag-action-arrow" size={18} /></Link>
+            </div>
+          </>}
           {status === 'error' && <div className="bag-state bag-error-state" role="alert"><h2>We couldn&apos;t open your projects.</h2><p>{error}</p><button type="button" onClick={() => { setStatus('loading'); void load(); }}>Try again <ArrowRight size={16} /></button></div>}
           {status === 'ready' && <>
             {error && <div className="form-alert error" role="alert">{error}</div>}

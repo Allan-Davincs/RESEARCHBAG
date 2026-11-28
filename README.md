@@ -76,6 +76,7 @@ The `.env.example` files are kept locally but are ignored by Git, as requested. 
 19. **Sign-in confirmation recovery (2026-11-28):** confirmed that the requested Supabase Auth account exists but has not confirmed its email. Requested a fresh signup confirmation through Supabase, which queued the message. Added a resend-confirmation action to the sign-in page for unverified accounts. Verification completes when the mailbox owner follows the link; the account was not manually marked verified.
 20. **SMTP sender and certificate configuration (2026-11-28):** set the ignored server configuration to send invitation mail from `37botyear@gmail.com` with display name `Researchbag`. The SMTP login matches that sender. The server retains TLS certificate validation and uses Windows trusted certificates through Node's `--use-system-ca` flag. `pnpm email:verify` authenticated successfully without sending a message; one earlier attempt timed out during the SMTP greeting and succeeded on retry.
 21. **Auth SMTP setup prepared (2026-11-28):** documented the exact Supabase Auth custom SMTP settings in `Server/README.md`. The hosted Supabase project needs these settings in its dashboard for signup confirmation and password reset emails; Server `.env` settings alone do not change Supabase Auth delivery.
+22. **Guest BagBox preview (2026-11-28):** `/workspace` now opens without signing in. Guests see the BagBox layout, an explicit preview state, and links to public research, sign-in, and account creation. The private profile and project routes remain behind Next.js Proxy; private project and invitation API endpoints still require a Supabase bearer token.
 
 ## Verification on 2026-11-28
 
@@ -86,8 +87,9 @@ The `.env.example` files are kept locally but are ignored by Git, as requested. 
 - The `/explore` page loaded the API's empty publication list and showed the intended empty state.
 - `pnpm typecheck` and `pnpm build` passed in both `Server/` and `Web-Ui/`.
 - After the shared-schema and author migrations, the API restarted successfully and `GET /api/v1/publications?sort=newest&limit=2` returned HTTP 200 with `{ "items": [], "nextCursor": null }`.
-- After the sign-in redirect repair, a signed-out request to `/workspace` returned HTTP 307 to `/signin?next=%2Fworkspace`; frontend typecheck and production build passed. A successful signed-in redirect still requires a real account to verify end to end.
+- After the sign-in redirect repair, a signed-out request to `/workspace` returned HTTP 307 to `/signin?next=%2Fworkspace`; the later guest preview stage intentionally replaced this redirect. A successful signed-in redirect still requires a real account to verify end to end.
 - `pnpm email:verify` passed with Node's Windows system certificate store. It authenticated to the SMTP server without sending an email. The updated API started on port 3001, health returned 200, and the resend route returned 401 without a token.
+- Guest BagBox verification: `pnpm typecheck` and `pnpm build` passed in `Web-Ui`. A signed-out request to `/workspace` returned 200; `/profile` and `/projects/new` returned 307 redirects to sign-in with their intended paths preserved.
 - Authenticated project creation, invitations, approval, and publication still need a signed-in Supabase test account for browser end-to-end verification.
 
 ## Current limits

@@ -19,7 +19,7 @@ export async function proxy(request: NextRequest) {
   });
   const { data } = await supabase.auth.getClaims();
   const path = request.nextUrl.pathname;
-  if (!data?.claims && (path === '/workspace' || path === '/profile' || path.startsWith('/projects/'))) {
+  if (!data?.claims && (path === '/profile' || path.startsWith('/projects/'))) {
     const destination = new URL('/signin', request.url);
     destination.searchParams.set('next', path + request.nextUrl.search);
     const redirect = NextResponse.redirect(destination);
@@ -33,4 +33,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ['/workspace', '/profile', '/projects/:path*'] };
+export const config = { matcher: ['/profile', '/projects/:path*'] };

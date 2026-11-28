@@ -111,7 +111,13 @@ The API's `CORS_ORIGIN` must include `http://localhost:3000`. The server current
 | `/projects/:id` | Project reading, editing, revisions, invitations, approvals, publication |
 | `/profile` | `GET` and `PATCH /researchers/me` |
 
-Authenticated API calls send the Supabase access token as a bearer token. Public pages can be viewed without signing in.
+Authenticated API calls send the Supabase access token as a bearer token. `/workspace` is open for guests as a preview; it shows private project and invitation data only after sign-in. Project creation, project details, and the researcher profile still require authentication.
+
+### Stage 22 — Guest BagBox preview (2026-11-28)
+
+- Removed `/workspace` from the Next.js Proxy sign-in redirect so visitors can open BagBox before creating an account.
+- Added a clear guest state with feature cards, public research navigation, and sign-in and sign-up actions. The project search and private list appear only when a signed-in session is present.
+- Kept `/projects/*` and `/profile` protected by Proxy and kept all private API requests token protected.
 
 ## Verification
 
@@ -121,6 +127,7 @@ Authenticated API calls send the Supabase access token as a bearer token. Public
 - Local browser preview: `/`, `/explore`, and `/auth` returned HTTP 200. The mobile navigation opened correctly. Without a running API, `/explore` showed its intended connection error state.
 - The Supabase project, PostgreSQL connection, and API are configured in local ignored environment files. Authenticated browser flows still need a signed-in Supabase test account for end-to-end verification.
 - After the API repair, `pnpm typecheck` and `pnpm build` passed, and `/explore` showed the live API's empty publication state.
+- Guest BagBox stage: `pnpm typecheck` and `pnpm build` passed. Signed-out HTTP requests returned 200 for `/workspace` and 307 to sign-in for `/profile` and `/projects/new`.
 
 ## Current limits
 

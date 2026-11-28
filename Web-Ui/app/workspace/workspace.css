@@ -53,6 +53,7 @@ body:has(.bag-workspace) main{min-width:0}
 .bag-error-state button{margin:14px 0 0;background:none;border:0;padding:0}
 .bag-section-title,.bag-list-heading{display:flex;justify-content:space-between;align-items:end;gap:20px}
 .bag-section-title{margin-bottom:20px}.bag-section-title h2,.bag-list-heading h2{font-size:26px;letter-spacing:-.045em;margin:7px 0 0}.bag-section-title>span{font-size:11px;color:#9ca99d}
+.bag-preview-title{margin-top:42px}
 .bag-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:53px}
 .bag-action-card{position:relative;min-height:180px;border:1px solid #e4ebe2;background:#fff;border-radius:14px;padding:20px;transition:transform .2s,box-shadow .2s,border-color .2s}
 .bag-action-card:hover{transform:translateY(-3px);border-color:#c8dac7;box-shadow:0 13px 30px #294a3111}
