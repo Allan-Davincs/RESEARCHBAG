@@ -4,6 +4,10 @@ ResearchBag is a research collaboration platform open to researchers across inst
 
 ## Development stages and change log
 
+### Environment template ignore rule (2026-11-28)
+
+- Updated `.gitignore` to ignore `.env.example` as requested. The local template file remains available in this workspace.
+
 ### Workspace organization (2026-11-28)
 
 - Moved the complete server project, including dependencies and compiled output, into `Server/`.
@@ -14,6 +18,20 @@ ResearchBag is a research collaboration platform open to researchers across inst
 
 - Switched the server to pnpm 11.25.0, generated `pnpm-lock.yaml`, and removed `package-lock.json`.
 - Approved the `esbuild` install script required by the existing TypeScript development tooling in `pnpm-workspace.yaml`.
+
+### Supabase connection configuration (2026-11-28)
+
+- Added the supplied Supabase project and pooler hosts to `.env.example` and the ignored local `.env`, with password placeholders.
+- Set the API to continue using the transaction-mode `DATABASE_URL` and changed migrations to use session-mode `DIRECT_URL`.
+- Enabled row level security on all ResearchBag tables. The browser uses the NestJS API for project data; there are no direct Supabase Data API policies for these tables.
+- Kept actual database passwords out of the repository.
+
+### Supabase connection and schema verification (2026-11-28)
+
+- Normalized special characters in the password portion of both ignored local `.env` URLs using percent encoding; no credentials were printed.
+- Connected successfully through both the transaction-mode and session-mode poolers.
+- Ran `pnpm db:migrate` against the session-mode connection.
+- Verified that `researchers`, `projects`, `project_members`, `invitations`, and `project_revisions` exist in `public` and have row level security enabled.
 
 ### Stage 1 — Server foundation (2026-11-28)
 
@@ -43,14 +61,22 @@ ResearchBag is a research collaboration platform open to researchers across inst
 - PostgreSQL
 - A Supabase project configured for user authentication
 
-The API uses Supabase only to verify identity. It connects directly to PostgreSQL using `DATABASE_URL`. For a Supabase-hosted database, use a connection string with the appropriate pooler settings for the deployment environment.
+The API uses Supabase to verify identity. It connects to PostgreSQL through the transaction-mode pooler in `DATABASE_URL`; the migration script uses the session-mode pooler in `DIRECT_URL`.
+
+| Connection | Host and port | Used by |
+| --- | --- | --- |
+| Direct database endpoint | `db.rpafuqrmwxlvbyzygnfa.supabase.co:5432` | Reference only; not required by these scripts |
+| Shared transaction pooler | `aws-0-eu-central-1.pooler.supabase.com:6543` | API via `DATABASE_URL` |
+| Shared session pooler | `aws-0-eu-central-1.pooler.supabase.com:5432` | Migration via `DIRECT_URL` |
+
+All three refer to database `postgres`. The direct endpoint uses user `postgres`; the shared poolers use user `postgres.rpafuqrmwxlvbyzygnfa`.
 
 ## Run locally
 
-1. Copy `.env.example` to `.env` and set `DATABASE_URL` and `SUPABASE_URL`.
+1. In the existing ignored `.env`, replace `[YOUR-PASSWORD]` in both database URLs with your database password. Percent-encode reserved URL characters in the password, such as `@`, `:`, `/`, and `#`.
 2. Run `pnpm install`.
-3. Create the PostgreSQL database named in `DATABASE_URL`.
-4. Run `pnpm db:migrate`.
+3. Confirm the Supabase project has an asymmetric JWT signing key and that the database is accessible from your network.
+4. Run `pnpm db:migrate` to create the initial ResearchBag tables in the existing Supabase database.
 5. Run `pnpm dev`.
 6. Open `http://localhost:3001/api/v1/health`.
 
@@ -109,7 +135,7 @@ Invitation body: `{ "email": "teammate@example.com", "role": "EDITOR" }`. A `VIE
 - Public publication currently means project content becomes readable; it does **not** mean peer review or institutional endorsement.
 - Invitations have no delivery, expiry, or revocation yet. Owners must share invitation details outside the platform for this first slice.
 - Published content is locked. Corrections and withdrawals need a policy and versioned publication workflow before real research is hosted.
-- This repository has no production database or Supabase credentials. Local database and authenticated integration checks must be run after those services are configured.
+- Supabase hosts and a local password are configured in the ignored `.env`. Keep that file private. Authenticated API flows still require a Supabase user session for end-to-end testing.
 
 ## Verification record
 
@@ -118,4 +144,4 @@ Invitation body: `{ "email": "teammate@example.com", "role": "EDITOR" }`. A `VIE
 - `pnpm typecheck`: passed.
 - Server startup: passed with placeholder configuration; Nest registered all routes.
 - Focused partial-update check: caught and fixed a bug that would have cleared a project's body when only its title changed. Rechecked that omitted project and profile fields remain absent from parsed updates.
-- HTTP and database integration checks are pending. The workspace has no configured PostgreSQL database or Supabase project, and its network sandbox prevented a localhost HTTP request.
+- Both database connections and the migration were verified on 2026-11-28. Authenticated HTTP flows still need a Supabase user session.

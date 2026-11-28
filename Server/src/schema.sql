@@ -51,3 +51,11 @@ CREATE TABLE IF NOT EXISTS project_revisions (
 CREATE INDEX IF NOT EXISTS published_projects_idx ON projects(published_at DESC) WHERE status = 'PUBLISHED';
 CREATE INDEX IF NOT EXISTS project_members_researcher_idx ON project_members(researcher_id);
 CREATE INDEX IF NOT EXISTS invitations_email_idx ON invitations(lower(email)) WHERE status = 'PENDING';
+
+-- Supabase can expose public-schema tables through its Data API.
+-- The NestJS API is the only application data path; no Data API policies are granted.
+ALTER TABLE researchers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE project_members ENABLE ROW LEVEL SECURITY;
+ALTER TABLE invitations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE project_revisions ENABLE ROW LEVEL SECURITY;
